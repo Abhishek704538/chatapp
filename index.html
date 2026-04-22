@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auth - Connect Simply</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <img src="logo.png" alt="Logo" class="logo">
+                <h1 id="auth-title">Welcome Back</h1>
+                <p id="auth-subtitle">Please enter your details to continue</p>
+            </div>
+
+            <!-- Login Form -->
+            <form id="login-form" class="auth-form">
+                <div class="input-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" placeholder="name@example.com" required autocomplete="email">
+                    <span class="error-message" id="email-error"></span>
+                </div>
+                <div class="input-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="••••••••" required autocomplete="current-password">
+                    <span class="error-message" id="password-error"></span>
+                </div>
+                <button type="submit" class="btn btn-primary" id="login-btn">
+                    <span class="btn-text">Continue</span>
+                    <div class="loader hidden"></div>
+                </button>
+                <p class="auth-switch">Don't have an account? <a href="#" id="show-signup">Sign up</a></p>
+            </form>
+
+            <!-- Signup Form (Hidden by default) -->
+            <form id="signup-form" class="auth-form hidden">
+                <div class="input-group">
+                    <label for="signup-name">Full Name</label>
+                    <input type="text" id="signup-name" placeholder="John Doe" required autocomplete="name">
+                </div>
+                <div class="input-group">
+                    <label for="signup-email">Email</label>
+                    <input type="email" id="signup-email" placeholder="name@example.com" required autocomplete="email">
+                </div>
+                <div class="input-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" placeholder="••••••••" required autocomplete="new-password">
+                </div>
+                <button type="submit" class="btn btn-primary" id="signup-btn">
+                    <span class="btn-text">Continue</span>
+                    <div class="loader hidden"></div>
+                </button>
+                <p class="auth-switch">Already have an account? <a href="#" id="show-login">Login</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Chat App (Hidden by default) -->
+    <div id="main-app" class="app-container hidden">
+        <header class="app-header">
+            <div class="header-left">
+                <h2>Chats</h2>
+            </div>
+            <div class="header-right">
+                <button class="icon-btn" aria-label="Search">
+                    <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M15.9 14.3H15l-.3-.3c1-1.1 1.6-2.7 1.6-4.3 0-3.7-3-6.7-6.7-6.7S3 6 3 9.7s3 6.7 6.7 6.7c1.6 0 3.2-.6 4.3-1.6l.3.3v.9l5.1 5.1 1.5-1.5-5-5.2zm-6.2 0c-2.6 0-4.6-2.1-4.6-4.6s2.1-4.6 4.6-4.6 4.6 2.1 4.6 4.6-2 4.6-4.6 4.6z"></path></svg>
+                </button>
+                <button class="icon-btn" aria-label="Menu">
+                    <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 7a2 2 0 1 0-.001-4.001A2 2 0 0 0 12 7zm0 2a2 2 0 1 0-.001 4.001A2 2 0 0 0 12 9zm0 6a2 2 0 1 0-.001 4.001A2 2 0 0 0 12 15z"></path></svg>
+                </button>
+                <button class="icon-btn" id="logout-btn" aria-label="Logout">
+                    <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M10.09 15.59L11.5 17l5-5-5-5-1.41 1.41L12.67 11H3v2h9.67l-2.58 2.59zM19 3H5c-1.11 0-2 .9-2 2v4h2V5h14v14H5v-4H3v4c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"></path></svg>
+                </button>
+            </div>
+        </header>
+
+        <div id="chat-list" class="chat-list">
+            <!-- Chat items will be injected here -->
+        </div>
+
+        <button class="fab" aria-label="New Chat">
+            <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M19.005 3.17a.75.75 0 0 1 .77.75v13.5a.75.75 0 0 1-.75.75h-10.5a.75.75 0 0 1-.75-.75V3.92a.75.75 0 0 1 .75-.75h10.48zm-1.5 2.25h-7.5v10.5h7.5v-10.5zm-5.25 1.5a.75.75 0 0 1 .75.75v1.5h1.5a.75.75 0 0 1 0 1.5h-1.5v1.5a.75.75 0 0 1-1.5 0v-1.5h-1.5a.75.75 0 0 1 0-1.5h1.5v-1.5a.75.75 0 0 1 .75-.75zM4.5 7.67a.75.75 0 0 1 .75.75v11.25a.75.75 0 0 0 .75.75h10.5a.75.75 0 0 1 0 1.5h-10.5a2.25 2.25 0 0 1-2.25-2.25V8.42a.75.75 0 0 1 .75-.75z"></path></svg>
+        </button>
+    </div>
+
+    <!-- Individual Chat View (Hidden by default) -->
+    <div id="chat-view" class="app-container hidden">
+        <header class="app-header">
+            <div class="header-left chat-header-left">
+                <button class="icon-btn" id="back-to-list" aria-label="Back">
+                    <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"></path></svg>
+                </button>
+                <img src="" alt="Avatar" class="avatar-sm" id="chat-header-avatar">
+                <div class="chat-header-info">
+                    <h3 id="chat-header-name">Contact Name</h3>
+                    <span class="status" id="chat-header-status">online</span>
+                    <span class="typing-indicator hidden" id="typing-indicator">typing...</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="icon-btn"><svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 7a2 2 0 1 0-.001-4.001A2 2 0 0 0 12 7zm0 2a2 2 0 1 0-.001 4.001A2 2 0 0 0 12 9zm0 6a2 2 0 1 0-.001 4.001A2 2 0 0 0 12 15z"></path></svg></button>
+            </div>
+        </header>
+
+        <div id="message-area" class="message-area">
+            <!-- Messages will be injected here -->
+        </div>
+
+        <div class="input-area">
+            <input type="file" id="image-input" class="hidden" accept="image/*">
+            <button class="icon-btn" id="attach-btn"><svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"></path></svg></button>
+            <input type="text" id="message-input" placeholder="Type a message" autocomplete="off">
+            <button class="send-btn" id="send-btn">
+                <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path></svg>
+            </button>
+        </div>
+    </div>
+    <script type="module" src="app.js"></script>
+</body>
+</html>
